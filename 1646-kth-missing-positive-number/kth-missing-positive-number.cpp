@@ -1,15 +1,13 @@
 class Solution {
 public:
     int findKthPositive(vector<int>& arr, int k) {
-        int temp=k;
+        int ans=k;
+
         for(int it:arr){
-            if(it<=temp){
-                temp++;
-            }
-            else{
-                return temp;
+            if(it<=k){
+                k++;
             }
         }
-        return temp;
+        return k;
     }
 };
