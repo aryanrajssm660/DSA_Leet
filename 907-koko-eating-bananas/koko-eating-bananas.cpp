@@ -1,23 +1,30 @@
 class Solution {
 public:
+    bool possible(vector<int>& piles, long long curr, int h) {
+        long long time = 0;
+        for (auto it : piles) {
+            if (it % curr == 0) {
+                time += it / curr;
+            } else {
+                time += 1 + it / curr;
+            }
+        }
+        return time <= h;
+    }
     int minEatingSpeed(vector<int>& piles, int h) {
-        int low=1;
-        int n=piles.size();
-        int high=*max_element(piles.begin(),piles.end());
-        int ans=1e9;
-        while(low<=high){
-            int mid=low+(high-low)/2;
-            int temp=h;
-            for(int i=0;i<n;i++){
-                int req=(piles[i]+mid-1)/mid;
-                temp-=req;
-            }
-            if(temp<0){
-                low=mid+1;
-            }
-            else {
-                ans=mid;
-                high=mid-1;
+        long long low = 1;
+        long long high = 0;
+        for (auto it : piles) {
+            high += it;
+        }
+        long long ans = -1;
+        while (low <= high) {
+            long long mid = low + (high - low) / 2;
+            if (possible(piles, mid, h)) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
             }
         }
         return ans;
